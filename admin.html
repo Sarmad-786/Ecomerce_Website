@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MST SHOP - Online Shopping Pakistan</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 pb-16 sm:pb-0">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center">
+                <a href="index.html" class="text-xl font-black text-blue-600">MST SHOP</a>
+            </div>
+            
+            <div class="hidden md:flex flex-1 max-w-md mx-8">
+                <input type="text" id="search-input" placeholder="Search products..." class="w-full border rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button id="sell-btn" class="hidden bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-700 transition" onclick="openSellerModal()">Sell</button>
+                <button id="user-action-btn" class="text-gray-600"><i class="fas fa-user text-lg"></i></button>
+                <button class="relative" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart text-lg"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-orange-500 text-white text-xs rounded-full w-5 h-5 hidden flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-10">
+            <div class="lg:col-span-3 bg-blue-600 rounded-xl p-8 text-white min-h-[160px] flex items-center">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-2 uppercase">Latest Trending</h2>
+                    <p class="text-lg opacity-90">Electronic Items Collection</p>
+                </div>
+            </div>
+            <div id="login-promo-box" class="bg-blue-500 rounded-xl p-6 text-white text-center flex flex-col justify-center">
+                <p class="font-medium">Hi, user</p>
+                <p class="text-sm opacity-80 mb-4">Let's get started</p>
+                <button onclick="location.href='signup.html'" class="bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg font-bold mb-2">Join Now</button>
+                <button onclick="location.href='login.html'" class="text-white underline text-sm">Log in</button>
+            </div>
+        </div>
+
+        <h3 class="text-xl font-bold mb-6">Recommended for You</h3>
+        <div id="recommended-products" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-6"></div>
+    </main>
+
+    <button id="floating-add-btn" onclick="openAddProductModal()" class="hidden fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl hover:bg-green-600 z-50">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <div id="admin-product-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md">
+            <h2 class="text-xl font-bold mb-4">Add New Product</h2>
+            <form id="add-product-form" class="space-y-4">
+                <input type="text" id="p-name" placeholder="Product Name" class="w-full border p-2 rounded" required>
+                <input type="number" id="p-price" placeholder="Price ($)" class="w-full border p-2 rounded" required>
+                <input type="text" id="p-image" placeholder="Image URL" class="w-full border p-2 rounded" required>
+                <select id="p-category" class="w-full border p-2 rounded">
+                    <option value="electronics">Electronics</option>
+                    <option value="home">Home & Garden</option>
+                </select>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeAddProductModal()" class="flex-1 bg-gray-200 py-2 rounded font-bold">Cancel</button>
+                    <button type="submit" class="flex-1 bg-blue-600 text-white py-2 rounded font-bold">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

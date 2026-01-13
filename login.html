@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MST SHOP</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-10 rounded-xl shadow-lg w-full max-w-md border border-gray-100">
+        <h2 class="text-3xl font-black text-center text-blue-600 mb-2">MST SHOP</h2>
+        <p class="text-center text-gray-500 text-sm mb-8 font-medium">Login to your account</p>
+        
+        <div id="auth-message" class="hidden mb-6 p-4 rounded-lg text-sm text-center font-bold border animate-pulse"></div>
+
+        <form onsubmit="handleLogIn(event)" class="space-y-5">
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Email Address</label>
+                <input type="email" id="login-email" placeholder="name@example.com" class="w-full border-2 border-gray-50 p-3 rounded-lg focus:border-blue-500 focus:ring-0 outline-none transition" required>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Password</label>
+                <input type="password" id="login-password" placeholder="••••••••" class="w-full border-2 border-gray-50 p-3 rounded-lg focus:border-blue-500 focus:ring-0 outline-none transition" required>
+            </div>
+            
+            <div class="text-right">
+                <button type="button" onclick="handleForgotPassword()" class="text-xs text-blue-600 font-bold hover:underline uppercase tracking-tighter">Forgot Password?</button>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 text-white py-4 rounded-lg font-black hover:bg-blue-700 transition transform hover:-translate-y-1 shadow-md">
+                LOGIN
+            </button>
+        </form>
+        
+        <div class="mt-8 pt-6 border-t border-gray-50 text-center">
+            <p class="text-sm text-gray-500">
+                Don't have an account? <a href="signup.html" class="text-blue-600 font-black hover:underline">SIGN UP</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
